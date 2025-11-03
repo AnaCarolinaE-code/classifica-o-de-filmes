@@ -1,0 +1,29 @@
+filmes = ["Filme1", "Filme2", "Filme3", "Filme4", "Filme5"]
+
+print("Bem-vindo à classificação de filmes!")
+print("Você tem cinco filmes para classificar")
+print("Digite 7>10 para classificar como bom")
+print("Digite 4>6 para classificar como regular")
+print("Digite 1>3 para classificar como ruim")
+print("Digite '0' a qualquer momento para parar.\n")
+
+for filme in filmes:
+    classificacao = input(f"Qual a classificação do filme '{filme}' de 1 a 10? (ou 0 para parar):")
+    if classificacao == "7>10":
+        print("Classificação: Bom")
+    elif classificacao == "4>6":
+        print("Classificação: Regular")
+    elif classificacao == "1>3":
+        print("Classificação: Ruim")
+    elif classificacao == '0':
+        print("Que pena que você não irà classificar mais os filmes.")
+        break
+    else:
+        try:
+            classificacao = int(classificacao)
+            if classificacao < 1 or classificacao > 10:
+                print("Por favor, digite uma classificação valida de 1 a 10")
+            else:
+                print(f"Você classificou o '{filme}' com {classificacao} estrelas.\n")
+        except ValueError:
+            print("Entrada inválida. Por favor, digite um número de 1 a 10 ou '0'.")
